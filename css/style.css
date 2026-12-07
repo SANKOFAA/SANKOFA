@@ -1,0 +1,274 @@
+/* ===== 顏色：取自參考圖片 ===== */
+:root {
+  --red:   #E8494C;
+  --black: #2B2A2A;
+  --green: #2E9A5E;
+
+  /* 以下兩個值由 JS 依視窗大小自動設定 */
+  --pitch: 370px;   /* 小球的間距（橫向、縱向相同） */
+  --d:     460px;   /* 小球直徑（比間距大，所以會互相重疊） */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--black);
+}
+
+/* ===== 背景層：固定在視窗後面 ===== */
+#ball-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* 小球之間露出的黑綠橫條紋 */
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--black) 0,
+    var(--black) calc(var(--pitch) * 0.33),
+    var(--green) calc(var(--pitch) * 0.33),
+    var(--green) calc(var(--pitch) * 0.5)
+  );
+}
+
+/* 一個豎排 */
+.ball-col {
+  position: absolute;
+  top: 0;
+  width: var(--d);
+  will-change: transform;
+}
+
+/* 一顆三色小球：上紅、中黑、下綠 */
+.ball {
+  position: absolute;
+  left: 0;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    var(--red)   0%,     var(--red)   33.3%,
+    var(--black) 33.3%,  var(--black) 66.6%,
+    var(--green) 66.6%,  var(--green) 100%
+  );
+}
+
+/* 布料質感（參考圖是印在布上的），不要的話刪掉這一段 */
+#ball-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== Logo：固定在視窗上，位置和大小由 js/logo.js 控制 ===== */
+.site-logo {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  margin: 0;
+  opacity: 0;                    /* 一開始看不見，捲動後浮現 */
+  transform-origin: 50% 0;       /* 以上緣中點為基準縮放 */
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.site-logo a { display: block; }
+
+.site-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 陰影讓 logo 從花紋背景中浮起來 */
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+}
+
+/* 「往下捲」提示 */
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 100;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.75);
+  color: #fff;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.scroll-hint svg { animation: hint-bounce 1.6s ease-in-out infinite; }
+
+@keyframes hint-bounce {
+  0%, 100% { transform: translateY(-2px); }
+  50%      { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint svg { animation: none; }
+}
+
+/* ===== 剪紙字體（js/cutfont.js）：1em = 一個字母的高度 ===== */
+.cut-word { display: inline-block; line-height: 1; }
+.cut-glyphs { display: inline-flex; align-items: flex-end; vertical-align: bottom; }
+.cut-glyphs img,
+.cut-glyphs span { display: block; flex: none; }
+.cut-fallback { font: 700 0.9em/1 system-ui, sans-serif; }
+
+/* 只給螢幕閱讀器看的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 選單（js/menu.js） ===== */
+:root {
+  --sun-red: #E22326;
+  --menu-scale: 1;   /* 由 JS 依畫面大小設定 */
+}
+
+/* menu 按鈕：白字、無底色；高度和頂部 logo 相同（92px） */
+.menu-btn {
+  position: fixed;
+  top: 16px;
+  right: 32px;
+  z-index: 300;
+  height: 92px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 36px;                 /* 字高 */
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  /* logo 還沒停到頂部前看不見 */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s, top 0.5s, right 0.5s, height 0.5s, font-size 0.5s;
+}
+
+.logo-docked .menu-btn {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* 展開時：menu 縮小，收進太陽最內圈 */
+.menu.is-open .menu-btn {
+  top: calc(26px * var(--menu-scale));
+  right: calc(28px * var(--menu-scale));
+  height: calc(40px * var(--menu-scale));
+  font-size: calc(22px * var(--menu-scale));
+}
+
+/* 主頁變暗 */
+.menu-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(12, 10, 9, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.menu.is-open .menu-dim { opacity: 1; }
+
+/* 四分之一太陽：從右上角轉著長出來 */
+.menu-sun {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 200;
+  pointer-events: none;
+  transform-origin: 100% 0;
+  will-change: transform;
+  transform: scale(0.15) rotate(-30deg);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.84, 0), opacity 0.3s 0.15s;
+}
+
+.menu.is-open .menu-sun {
+  transform: none;
+  opacity: 1;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+}
+
+.menu-sun-red { fill: var(--sun-red); }
+
+/* 滑鼠感應範圍（看不見），只在展開時有效 */
+.menu-hit { fill: transparent; }
+.menu.is-open .menu-hit { pointer-events: all; }
+
+/* 四個子選單：和太陽同色，依序出現 */
+.menu-nav a {
+  position: fixed;
+  z-index: 250;
+  display: block;
+  padding: 6px 4px;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(16px, -8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.menu.is-open .menu-nav a {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.35s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+  transition-delay: calc(0.25s + var(--i, 0) * 0.07s);
+}
+
+/* 滑鼠停在選項上：字放大 */
+.menu-nav a > span {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-nav a:hover > span,
+.menu-nav a:focus-visible > span {
+  transform: scale(1.3);
+}
+
+.menu-nav a:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn, .menu-dim, .menu-sun, .menu-nav a, .menu-nav a > span,
+  .menu.is-open .menu-sun, .menu.is-open .menu-nav a {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
+
+/* ===== 內容層：疊在背景上面 ===== */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* 測試用：撐出捲動高度，之後刪掉 */
+.test-section {
+  height: 100vh;
+}

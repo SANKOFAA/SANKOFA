@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANKOFA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 動態背景：小球由 js/background.js 生成 -->
+  <div id="ball-bg" aria-hidden="true"></div>
+
+  <!-- Logo：位置和大小由 js/logo.js 依捲動控制 -->
+  <h1 class="site-logo">
+    <a href="#top"><img src="images/logo.png" alt="SANKOFA"></a>
+  </h1>
+
+  <!-- 「往下捲」提示，開始捲動後淡出 -->
+  <div class="scroll-hint" aria-hidden="true">
+    <span data-cut-font="white">scroll</span>
+    <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v17M1 12l6 6 6-6"/></svg>
+  </div>
+
+  <!-- 選單：logo 停到頂部後出現，由 js/menu.js 控制 -->
+  <div class="menu" id="menu">
+    <div class="menu-dim" aria-hidden="true"></div>
+    <svg class="menu-sun" aria-hidden="true"></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-nav">
+      <span data-cut-font="white">menu</span>
+    </button>
+    <!-- 四個子選單：改這裡的文字和連結即可 -->
+    <nav class="menu-nav" id="menu-nav" aria-label="メニュー">
+      <a href="#about"><span data-cut-font="red">about</span></a>
+      <a href="#art"><span data-cut-font="red">art</span></a>
+      <a href="#fashion"><span data-cut-font="red">fashion</span></a>
+      <a href="#music"><span data-cut-font="red">music</span></a>
+    </nav>
+  </div>
+
+  <!-- 頁面內容（目前只是為了能捲動測試，之後替換） -->
+  <main class="content" id="top">
+    <section class="test-section"></section>
+    <section class="test-section"></section>
+    <section class="test-section"></section>
+    <section class="test-section"></section>
+  </main>
+
+  <script src="js/cutfont.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
