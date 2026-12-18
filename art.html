@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>art — SANKOFA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/art.css">
+</head>
+<body class="page-art logo-docked">
+
+  <!-- home 按鍵：左上，回首頁 -->
+  <a class="home-btn" href="index.html"><span data-cut-font="white">home</span></a>
+
+  <!-- Logo：art 頁一開始就停在頂部，點了回首頁 -->
+  <h1 class="site-logo">
+    <a href="index.html"><img src="images/logo.png" alt="SANKOFA"></a>
+  </h1>
+
+  <!-- 選單：logo 停到頂部後出現，由 js/menu.js 控制 -->
+  <div class="menu" id="menu">
+    <div class="menu-dim" aria-hidden="true"></div>
+    <svg class="menu-sun" aria-hidden="true"></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-nav">
+      <span data-cut-font="white">menu</span>
+    </button>
+    <!-- 四個子選單：改這裡的文字和連結即可（art 另有第三級選單，見下方 menu-sub） -->
+    <nav class="menu-nav" id="menu-nav" aria-label="メニュー">
+      <a href="index.html#about"><span data-cut-font="red">about</span></a>
+      <a href="art.html" data-sub="menu-sub-art" aria-controls="menu-sub-art" aria-expanded="false" aria-current="page"><span data-cut-font="red">art</span></a>
+      <a href="index.html#fashion"><span data-cut-font="red">fashion</span></a>
+      <a href="index.html#music"><span data-cut-font="red">music</span></a>
+      <!-- art 的第三級選單：滑鼠移到 art 上（觸控裝置：點一下 art）從左側展開，章節名用彩色立體字型，連到 art 頁的各章 -->
+      <ul class="menu-sub" id="menu-sub-art" aria-label="art chapters">
+        <li><a href="art.html#art-01" style="--j:0"><span class="menu-sub-no">01</span><span class="menu-sub-name">origins</span></a></li>
+        <li><a href="art.html#art-02" style="--j:1"><span class="menu-sub-no">02</span><span class="menu-sub-name">sculpture</span></a></li>
+        <li><a href="art.html#art-03" style="--j:2"><span class="menu-sub-no">03</span><span class="menu-sub-name">paris</span></a></li>
+        <li><a href="art.html#art-04" style="--j:3"><span class="menu-sub-no">04</span><span class="menu-sub-name">america</span></a></li>
+        <li><a href="art.html#art-05" style="--j:4"><span class="menu-sub-no">05</span><span class="menu-sub-name">germany</span></a></li>
+        <li><a href="art.html#art-06" style="--j:5"><span class="menu-sub-no">06</span><span class="menu-sub-name">mature</span></a></li>
+        <li><a href="art.html#art-07" style="--j:6"><span class="menu-sub-no">07</span><span class="menu-sub-name">harlem</span></a></li>
+        <li><a href="art.html#art-08" style="--j:7"><span class="menu-sub-no">08</span><span class="menu-sub-name">legacy</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main class="content" id="top">
+    <!-- ===== art：整合兩篇文章 =====
+         1. The Met〈African Influences in Modern Art〉Denise Murrell, 2008 —— 原文（一般段落）
+         2. Africa Direct〈The Influence of African Art on Modern Artists and Design〉2025 —— 改寫摘要（綠色框）
+         圖片在 images/art/（The Met）與 images/art/ad/（Africa Direct）；動態效果見 js/art.js ===== -->
+    <section class="art" id="art" aria-labelledby="art-heading">
+      <div class="art-stripe" aria-hidden="true"></div>
+
+      <header class="art-hero">
+        <div class="art-hero-word"><span data-cut-font="red">art</span></div>
+        <h2 class="art-hero-title" id="art-heading" data-reveal>African Influences in Modern Art</h2>
+        <p class="art-hero-lede" data-reveal style="--ri:1">Eight chapters, from the first encounters in Paris to the global art of today — told through the Met essay by Denise Murrell (2008), with notes and images from Africa Direct (2025).</p>
+        <p class="art-hero-source" data-reveal style="--ri:2"><a href="https://www.metmuseum.org/essays/african-influences-in-modern-art" target="_blank" rel="noopener">The Metropolitan Museum of Art</a> · <a href="https://africadirect.com/blogs/news/the-influence-of-african-art-on-modern-artists-and-design" target="_blank" rel="noopener">Africa Direct</a></p>
+      </header>
+
+      <div class="art-marquee" aria-label="Artists">
+        <div class="art-marquee-track"><div class="art-marquee-group"><span data-cut-font="red">matisse</span><i class="art-marquee-dot"></i><span data-cut-font="white">picasso</span><i class="art-marquee-dot"></i><span data-cut-font="red">braque</span><i class="art-marquee-dot"></i><span data-cut-font="white">modigliani</span><i class="art-marquee-dot"></i><span data-cut-font="red">brancusi</span><i class="art-marquee-dot"></i><span data-cut-font="white">weber</span><i class="art-marquee-dot"></i><span data-cut-font="red">klee</span><i class="art-marquee-dot"></i><span data-cut-font="white">grosz</span><i class="art-marquee-dot"></i><span data-cut-font="red">beckmann</span><i class="art-marquee-dot"></i><span data-cut-font="white">douglas</span><i class="art-marquee-dot"></i><span data-cut-font="red">savage</span><i class="art-marquee-dot"></i><span data-cut-font="white">catlett</span><i class="art-marquee-dot"></i><span data-cut-font="red">bearden</span><i class="art-marquee-dot"></i><span data-cut-font="white">lam</span><i class="art-marquee-dot"></i><span data-cut-font="red">keita</span><i class="art-marquee-dot"></i><span data-cut-font="white">anatsui</span><i class="art-marquee-dot"></i></div></div>
+      </div>
+
+      <div class="art-body">
+        <nav class="art-rail" aria-label="art chapters">
+          <div class="art-rail-track"><div class="art-rail-fill"></div></div>
+          <ol>
+            <li><a href="#art-01"><span>01</span>origins</a></li>
+            <li><a href="#art-02"><span>02</span>sculpture</a></li>
+            <li><a href="#art-03"><span>03</span>paris</a></li>
+            <li><a href="#art-04"><span>04</span>america</a></li>
+            <li><a href="#art-05"><span>05</span>germany</a></li>
+            <li><a href="#art-06"><span>06</span>mature</a></li>
+            <li><a href="#art-07"><span>07</span>harlem</a></li>
+            <li><a href="#art-08"><span>08</span>legacy</a></li>
+          </ol>
+        </nav>
+
+        <div class="art-chapters">
+      <article class="art-ch" id="art-01">
+        <div class="art-ch-num" aria-hidden="true">01</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1870s–1910s</span>Europe</p>
+          <h3 class="art-ch-title"><span data-cut-font="red">origins</span></h3>
+          <p class="art-ch-sub" data-reveal>Introduction</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>During the early 1900s, the aesthetics of traditional African sculpture became a powerful influence among European artists who formed an avant-garde in the development of modern art. In France, Henri Matisse, Pablo Picasso, and their School of Paris friends blended the highly stylized treatment of the human figure in African sculptures with painting styles derived from the post-Impressionist works of Cézanne and Gauguin. The resulting pictorial flatness, vivid color palette, and fragmented Cubist shapes helped to define early modernism. While these artists knew nothing of the original meaning and function of the West and Central African sculptures they encountered, they instantly recognized the spiritual aspect of the composition and adapted these qualities to their own efforts to move beyond the naturalism that had defined Western art since the Renaissance.</p>
+          <p data-reveal>German Expressionist painters such as Ernst Ludwig Kirchner of Die Brücke (The Bridge) group, based in Dresden and Berlin, conflated African aesthetics with the emotional intensity of dissonant color tones and figural distortion, to depict the anxieties of modern life, while Paul Klee of the Blaue Reiter (Blue Rider) in Munich developed transcendent symbolic imagery. The Expressionists’ interest in non-Western art intensified after a 1910 Gauguin exhibition in Dresden, while modernist movements in Italy, England, and the United States initially engaged with African art through contacts with School of Paris artists.</p>
+          <p data-reveal>These avant-garde artists, their dealers, and leading critics of the era were among the first Europeans to collect African sculptures for their aesthetic value. Starting in the 1870s, thousands of African sculptures arrived in Europe in the aftermath of colonial conquest and exploratory expeditions. They were placed on view in museums such as the Musée d’Ethnographie du Trocadéro in Paris, and its counterparts in cities including Berlin, Munich, and London. At the time, these objects were treated as artifacts of colonized cultures rather than as artworks, and held so little economic value that they were displayed in pawnshop windows and flea markets. While artworks from Oceania and the Americas also drew attention, especially during the 1930s Surrealist movement, the interest in non-Western art by many of the most influential early modernists and their followers centered on the sculpture of sub-Saharan Africa. For much of the twentieth century, this interest was often described as Primitivism, a term denoting a perspective on non-Western cultures that is now seen as problematic.</p>
+          <div class="art-gallery is-single">
+            <figure class="art-fig" id="fig-506764" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/506764" target="_blank" rel="noopener"><img src="images/art/506764.jpg" width="318" height="600" alt="Baule people, Bell Mallet (Lawle)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 1</span><b>Baule people</b>, <i>Bell Mallet (Lawle)</i>, early 20th century<small>Wood, cotton · Purchase, Joan Taub Ades Gift, 2010 · 2010.349 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>Africa Direct frames the same story more broadly: with its emphasis on abstraction and its spiritual depth, African art offered a real alternative to Western classical representation — an influence that runs from the first avant-garde movements of the twentieth century all the way to contemporary design.</p>
+          </aside>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Henri Matisse</li>
+          <li>Pablo Picasso</li>
+          <li>Paul Cézanne</li>
+          <li>Paul Gauguin</li>
+          <li>Ernst Ludwig Kirchner</li>
+          <li>Paul Klee</li>
+          <li>Musée d’Ethnographie du Trocadéro</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-02">
+        <div class="art-ch-num" aria-hidden="true">02</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">19th–20th century</span>West & Central Africa</p>
+          <h3 class="art-ch-title"><span data-cut-font="white">sculpture</span></h3>
+          <p class="art-ch-sub" data-reveal>The Stylistic Influences of African Sculpture</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>Modernist artists were drawn to African sculpture because of its sophisticated approach to the abstraction of the human figure, shown, for example, by a sculpted head from a Fang reliquary ensemble <a class="art-ref" href="#fig-312429" data-fig="312429">fig.&nbsp;2</a>, and a reliquary by a Mbete artist <a class="art-ref" href="#fig-319234" data-fig="319234">fig.&nbsp;3</a>. The provenance of the Fang work includes the collection of London-based sculptor Jacob Epstein, who had Vorticist associations and was a longtime friend of Picasso and Matisse; the Mbete reliquary was once owned by the pioneering Paris dealer Charles Ratton and then by Pierre Matisse, a son of the artist.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-312429" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/312429" target="_blank" rel="noopener"><img src="images/art/312429.jpg" width="468" height="624" alt="Betsi-Fang artist, Nlô byeri (reliquary guardian head)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 2</span><b>Betsi-Fang artist</b>, <i>Nlô byeri (reliquary guardian head)</i>, 19th century<small>Wood, copper alloy, palm oil · The Michael C. Rockefeller Memorial Collection, Bequest of Nelson A. Rockefeller, 1979 · 1979.206.229 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-319234" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/319234" target="_blank" rel="noopener"><img src="images/art/319234.jpg" width="404" height="625" alt="Mbete-Kota artist, Reliquary figure" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 3</span><b>Mbete-Kota artist</b>, <i>Reliquary figure</i>, 19th century<small>Wood, pigment, metal, cowrie shells · The Pierre and Maria-Gaetana Matisse Collection, 2002 · 2002.456.17 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>The Fang sculpture exemplifies the integration of form with function that had created a centuries-old tradition of abstraction in African art before the European colonial period. Affixed at the top of a bark vessel where remains of the most important individuals of an extended family were preserved, the sculptural element can be considered as the embodiment of the ancestor’s spirit. The representational style is therefore abstract rather than naturalistic. The abstract form of the Mbete piece goes even further to serve its function. Because the figure is the actual receptacle for the ancestral relics, the torso is elongated, hollow, and accessible from an opening in the back. The exaggerated flatness of the face in these reliquaries, and its lack of affect, typify elements of African aesthetics that were frequently evoked in modernist painting and sculpture.</p>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>The same reduction of the body to a few strong volumes runs through the masks and figures Africa Direct uses to illustrate its post: a Fang mask of the Ngil society <a class="art-ref" href="#fig-ad02" data-fig="ad02">fig.&nbsp;4</a>, a Dan figure from Liberia <a class="art-ref" href="#fig-ad03" data-fig="ad03">fig.&nbsp;5</a>, an Anyi maternity figure from Côte d’Ivoire <a class="art-ref" href="#fig-ad05" data-fig="ad05">fig.&nbsp;6</a>, a Bamana jonyeleni figure from Mali <a class="art-ref" href="#fig-ad11" data-fig="ad11">fig.&nbsp;7</a> and a bearded Lega mask from Congo <a class="art-ref" href="#fig-ad13" data-fig="ad13">fig.&nbsp;8</a>.</p>
+          </aside>
+          <div class="art-gallery">
+            <figure class="art-fig is-ad" id="fig-ad02" data-reveal>
+              <a href="https://africadirect.com/products/fang-mask-ngil-society-guinea" target="_blank" rel="noopener"><img src="images/art/ad/ad02.jpg" width="1000" height="1000" alt="Fang artist, Mask of the Ngil society" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 4</span><b>Fang artist</b>, <i>Mask of the Ngil society</i><small>Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad03" data-reveal>
+              <a href="https://africadirect.com/products/dan-female-figure-on-custom-base-liberia-1" target="_blank" rel="noopener"><img src="images/art/ad/ad03.jpg" width="1000" height="1000" alt="Dan artist, Female figure" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 5</span><b>Dan artist</b>, <i>Female figure</i><small>Liberia · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad05" data-reveal>
+              <a href="https://africadirect.com/products/anyi-attye-maternity-figure-with-children-on-stool-cote-divoire-copy-1" target="_blank" rel="noopener"><img src="images/art/ad/ad05.jpg" width="1000" height="1000" alt="Anyi artist, Attye maternity figure with children on a stool" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 6</span><b>Anyi artist</b>, <i>Attye maternity figure with children on a stool</i><small>Côte d’Ivoire · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad11" data-reveal>
+              <a href="https://africadirect.com/products/bamana-jonyeleni-female-figure-mali-copy" target="_blank" rel="noopener"><img src="images/art/ad/ad11.jpg" width="1000" height="1000" alt="Bamana artist, Jonyeleni female figure" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 7</span><b>Bamana artist</b>, <i>Jonyeleni female figure</i><small>Mali · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad13" data-reveal>
+              <a href="https://africadirect.com/products/lega-bearded-mask-congo-2" target="_blank" rel="noopener"><img src="images/art/ad/ad13.jpg" width="1000" height="1000" alt="Lega artist, Bearded mask" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 8</span><b>Lega artist</b>, <i>Bearded mask</i><small>Democratic Republic of the Congo · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Fang</li>
+          <li>Mbete</li>
+          <li>Dan</li>
+          <li>Anyi</li>
+          <li>Bamana</li>
+          <li>Lega</li>
+          <li>Jacob Epstein</li>
+          <li>Charles Ratton</li>
+          <li>Pierre Matisse</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-03">
+        <div class="art-ch-num" aria-hidden="true">03</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1906–1917</span>Paris</p>
+          <h3 class="art-ch-title"><span data-cut-font="red">paris</span></h3>
+          <p class="art-ch-sub" data-reveal>Matisse, Picasso, and the School of Paris · Cubism and the Rise of Abstraction</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>Matisse, an inveterate museum browser, had likely encountered African sculptures at the Trocadéro museum with fellow Fauve painter Maurice de Vlaminck, before embarking on a spring 1906 trip to North Africa. Upon returning that summer, Matisse painted two versions of <em>The Young Sailor</em> <a class="art-ref" href="#fig-489994" data-fig="489994">fig.&nbsp;9</a> in which he replaced the first version’s naturalistically contoured facial features with a more rigidly abstract visage reminiscent of a mask. At about the same time, Picasso completed his portrait of the American expatriate writer Gertrude Stein <a class="art-ref" href="#fig-488221" data-fig="488221">fig.&nbsp;10</a>, finalizing her face after many repaintings in the frozen, masklike style of archaic sculptural busts from his native Iberia.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-489994" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/489994" target="_blank" rel="noopener"><img src="images/art/489994.jpg" width="491" height="600" alt="Henri Matisse, Young Sailor II" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 9</span><b>Henri Matisse</b>, <i>Young Sailor II</i>, 1906<small>Oil on canvas · Jacques and Natasha Gelman Collection, 1998 · 1999.363.41 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-488221" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/488221" target="_blank" rel="noopener"><img src="images/art/488221.jpg" width="491" height="600" alt="Pablo Picasso, Gertrude Stein" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 10</span><b>Pablo Picasso</b>, <i>Gertrude Stein</i>, 1905–6<small>Oil on canvas · Bequest of Gertrude Stein, 1946 · 47.106 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>In <em>The Autobiography of Alice B. Toklas</em> (1913), Stein wrote an account of Matisse’s fall 1906 purchase of a small African sculpture, now identified as a Vili figure from the Democratic Republic of the Congo, at a curio shop on his way to visit her home. Since Picasso was present, she recalled, Matisse showed the sculpture to him. Picasso later told curators and writers of the pivotal visits he subsequently made, beginning in June 1907, to the African collections at the Trocadéro, famously describing his revulsion at the dimly lit, musty galleries but also his inability to turn away from his study of the objects’ inventive and elegant figural composition. The African sculptures, he said, had helped him to understand his purpose as a painter, which was not to entertain with decorative images, but to mediate between perceived reality and the creativity of the human mind—to be freed, or “exorcised,” from fear of the unknown by giving form to it. In 1907, after hundreds of preparatory sketches, Picasso completed the seminal <em>Les Demoiselles d’Avignon</em>, the painting to whose faceted female bodies and masklike faces some attribute the birth of Cubism and a defining role in the course of modern art throughout the twentieth century. He continued to make major paintings, sculptures, and sketches of mask-faced figures composed of fragmented geometric volumes throughout the Cubist period, including <em>Bust of a Man</em> <a class="art-ref" href="#fig-486755" data-fig="486755">fig.&nbsp;11</a>, from 1908, Head of a Woman <a class="art-ref" href="#fig-486756" data-fig="486756">fig.&nbsp;12</a>, from 1909, and the 1909–10 <em>Woman in an Armchair</em> <a class="art-ref" href="#fig-486845" data-fig="486845">fig.&nbsp;13</a>.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-486755" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486755" target="_blank" rel="noopener"><img src="images/art/486755.jpg" width="420" height="600" alt="Pablo Picasso, Bust of a Man" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 11</span><b>Pablo Picasso</b>, <i>Bust of a Man</i>, 1908<small>Oil on canvas · Bequest of Florene M. Schoenborn, 1995 · 1996.403.5 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-486756" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486756" target="_blank" rel="noopener"><img src="images/art/486756.jpg" width="469" height="600" alt="Pablo Picasso, Head of a Woman" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 12</span><b>Pablo Picasso</b>, <i>Head of a Woman</i>, 1909<small>1996.403.6 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-486845" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486845" target="_blank" rel="noopener"><img src="images/art/486845.jpg" width="485" height="600" alt="Pablo Picasso, Woman in an Armchair" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 13</span><b>Pablo Picasso</b>, <i>Woman in an Armchair</i>, 1909–10<small>Oil on canvas · The Mr. and Mrs. Klaus G. Perls Collection, 1997 · 1997.149.7 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>A younger member of the School of Paris, painter and sculptor Amedeo Modigliani, was a key contact between the School of Paris and the Futurist artists based in his native Italy. He was singular in his adaptation of stylistic influences primarily from the Baule of the Ivory Coast <a class="art-ref" href="#fig-310854" data-fig="310854">fig.&nbsp;14</a>. Modigliani made sketches of the elongated faces of Baule masks and figures, heart-shaped and narrowing to a point at the chin beneath a small mouth placed unnaturally low on the face. He later adapted this distinctive facial style in a series of sculptures including the 1912 <em>Woman’s Head</em> <a class="art-ref" href="#fig-486837" data-fig="486837">fig.&nbsp;15</a>; and later retained it in paintings such as the 1917 <em>Reclining Nude</em> <a class="art-ref" href="#fig-486847" data-fig="486847">fig.&nbsp;16</a>. Constantin Brancusi, Modigliani’s friend and Montparnasse studio neighbor, embraced African art because it, like sculpture of his native Romania, was directly carved from wood. Having trained with Rodin, one of Europe’s most prominent sculptors, Brancusi at times rejected the master’s bronze casting technique due to its expense and its remove from the direct hand of the artist, in favor of carvings from wood and, as in <em>Bird in Space</em> <a class="art-ref" href="#fig-486757" data-fig="486757">fig.&nbsp;17</a>, from marble.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-310854" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/310854" target="_blank" rel="noopener"><img src="images/art/310854.jpg" width="395" height="600" alt="Baule artist, Seated male figure for a komien (trance diviner)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 14</span><b>Baule artist</b>, <i>Seated male figure for a komien (trance diviner)</i>, 19th–mid-20th century<small>Wood, glass beads · The Michael C. Rockefeller Memorial Collection, Gift of Nelson A. Rockefeller, 1969 · 1978.412.425 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-486837" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486837" target="_blank" rel="noopener"><img src="images/art/486837.jpg" width="495" height="624" alt="Amedeo Modigliani, Woman&#x27;s Head" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 15</span><b>Amedeo Modigliani</b>, <i>Woman&#x27;s Head</i>, 1912<small>Limestone · The Mr. and Mrs. Klaus G. Perls Collection, 1997 · 1997.149.10 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-486847" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486847" target="_blank" rel="noopener"><img src="images/art/486847.jpg" width="600" height="402" alt="Amedeo Modigliani, Reclining Nude" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 16</span><b>Amedeo Modigliani</b>, <i>Reclining Nude</i>, 1917<small>Oil on canvas · The Mr. and Mrs. Klaus G. Perls Collection, 1997 · 1997.149.9 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-486757" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/486757" target="_blank" rel="noopener"><img src="images/art/486757.jpg" width="429" height="600" alt="Constantin Brancusi, Bird in Space" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 17</span><b>Constantin Brancusi</b>, <i>Bird in Space</i>, 1923<small>Marble · Bequest of Florene M. Schoenborn, 1995 · 1996.403.7ab · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>Africa Direct traces this first wave to colonial exhibitions and ethnographic museums, which gave rise to what was then called Primitivism. It reads the mask-like faces of <em>Les Demoiselles d’Avignon</em> <a class="art-ref" href="#fig-ad01" data-fig="ad01">fig.&nbsp;18</a> against Fang and Baule masks, and sees the same lesson in Modigliani’s elongated portraits <a class="art-ref" href="#fig-ad04" data-fig="ad04">fig.&nbsp;19</a>.</p>
+            <p>It stresses that the influence was conceptual as much as formal. Cubism’s breaking-up of form and perspective echoes the way African sculpture reassembles the human figure — a way out of Western rules of space, proportion and perspective, visible in Georges Braque’s <em>Large Nude</em> of 1908 <a class="art-ref" href="#fig-ad06" data-fig="ad06">fig.&nbsp;20</a>.</p>
+          </aside>
+          <div class="art-gallery">
+            <figure class="art-fig is-ad" id="fig-ad01" data-reveal>
+              <a href="https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon" target="_blank" rel="noopener"><img src="images/art/ad/ad01.jpg" width="965" height="1000" alt="Pablo Picasso, Les Demoiselles d’Avignon" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 18</span><b>Pablo Picasso</b>, <i>Les Demoiselles d’Avignon</i>, 1907<small>Oil on canvas · The Museum of Modern Art, New York · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad04" data-reveal>
+              <a href="https://www.tate.org.uk/research/tate-papers/35/modigliani-portraits-of-jeanne-hebuterne-selected-technical-and-material-study" target="_blank" rel="noopener"><img src="images/art/ad/ad04.jpg" width="645" height="1000" alt="Amedeo Modigliani, Portrait of the Artist’s Wife (Jeanne Hébuterne)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 19</span><b>Amedeo Modigliani</b>, <i>Portrait of the Artist’s Wife (Jeanne Hébuterne)</i>, 1918<small>Oil on canvas · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad06" data-reveal>
+              <a href="https://en.wikipedia.org/wiki/File:Georges_Braque,_1908,_Baigneuse_%28Le_Grand_Nu,_Large_Nude%29,_oil_on_canvas,_140_%C3%97_100_cm,_Mus%C3%A9e_National_d%27Art_Moderne,_Centre_Pompidou,_Paris.jpg" target="_blank" rel="noopener"><img src="images/art/ad/ad06.jpg" width="719" height="1000" alt="Georges Braque, Large Nude (Le Grand Nu)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 20</span><b>Georges Braque</b>, <i>Large Nude (Le Grand Nu)</i>, 1908<small>Oil on canvas, 140 × 100 cm · Musée National d’Art Moderne, Centre Pompidou, Paris · via Africa Direct</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Maurice de Vlaminck</li>
+          <li>Gertrude Stein</li>
+          <li>Georges Braque</li>
+          <li>Amedeo Modigliani</li>
+          <li>Constantin Brancusi</li>
+          <li>Baule</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-04">
+        <div class="art-ch-num" aria-hidden="true">04</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1905–1923</span>New York</p>
+          <h3 class="art-ch-title"><span data-cut-font="white">america</span></h3>
+          <p class="art-ch-sub" data-reveal>Modernism in America</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>Matisse and Picasso were key figures in the spread of interest in African-influenced modernism among the avant-garde in the United States. In 1905, the American artist Max Weber moved to Paris and studied painting with Matisse. By 1908, Weber, a frequent guest at the Sunday evening salons hosted by Gertrude Stein and her brother Leo, had visited Picasso in his studio, where he may have viewed Picasso’s extensive collection of African art. After returning to the United States, Weber wrote to photographer Alfred Stieglitz about the African influences that he had observed in the work of Picasso and other Paris-based modernists; and Weber’s own paintings featured mask forms rendered in an increasingly abstract style. Stieglitz later presented the first Picasso exhibition in the United States at his small gallery, named “291” for its Fifth Avenue address, and then worked with Mexican artist Marius de Zayas on a 1914 exhibition that was among the first in the United States to present African sculpture as art. A 1923 exhibit at the Whitney Studio Club, a precursor of the Whitney Museum in New York, was among the earliest to present Picasso’s paintings together with African sculptures.</p>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Max Weber</li>
+          <li>Alfred Stieglitz</li>
+          <li>Gallery 291</li>
+          <li>Marius de Zayas</li>
+          <li>Whitney Studio Club</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-05">
+        <div class="art-ch-num" aria-hidden="true">05</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1923–1949</span>Munich · Berlin</p>
+          <h3 class="art-ch-title"><span data-cut-font="red">germany</span></h3>
+          <p class="art-ch-sub" data-reveal>German Expressionism</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>Artists in Germany between the world wars worked extensively with African compositional devices as they rejected naturalism as inadequate to their project of representing the anxiety, dislocation, and utopian fantasies of interwar German society. Paul Klee developed a distinctively individual abstract style while teaching at the Bauhaus. Mystical connotations are evoked, in paintings like his 1923 <em>Ventriloquist and Crier in the Moor</em> <a class="art-ref" href="#fig-483153" data-fig="483153">fig.&nbsp;21</a> and the 1938 <em>Comedians’ Handbill</em> <a class="art-ref" href="#fig-483177" data-fig="483177">fig.&nbsp;22</a>, by massed signlike forms. Some scholars have suggested affinities between these works and masks of the Bwa culture of Burkina Faso and geometrically patterned fabrics from the Bambara of Mali.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-483153" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/483153" target="_blank" rel="noopener"><img src="images/art/483153.jpg" width="432" height="600" alt="Paul Klee, Ventriloquist and Crier in the Moor" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 21</span><b>Paul Klee</b>, <i>Ventriloquist and Crier in the Moor</i>, 1923<small>Watercolor and transferred printing ink on paper, bordered with ink, mounted on paperboard · The Berggruen Klee Collection, 1984 · 1984.315.35 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-483177" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/483177" target="_blank" rel="noopener"><img src="images/art/483177.jpg" width="415" height="600" alt="Paul Klee, Comedians&#x27; Handbill" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 22</span><b>Paul Klee</b>, <i>Comedians&#x27; Handbill</i>, 1938<small>Gouache on newsprint, mounted on paperboard · The Berggruen Klee Collection, 1984 · 1984.315.57 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>Ex-Dadaist George Grosz masks the melancholy figures crowding his 1931 <em>Berlin Street</em> <a class="art-ref" href="#fig-489301" data-fig="489301">fig.&nbsp;23</a> in a more generalized style, which became influential for his students after he emigrated to New York, where he taught at the Art Students League. Max Beckmann overlays memory, nightmare, and dream in his allegorical 1949 triptych <em>Beginning</em> <a class="art-ref" href="#fig-489625" data-fig="489625">fig.&nbsp;24</a>, completed after he, too, relocated to the United States.</p>
+          <div class="art-gallery">
+            <figure class="art-fig is-small" id="fig-489301" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/489301" target="_blank" rel="noopener"><img src="images/art/489301.jpg" width="115" height="150" alt="George Grosz, Berlin Street" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 23</span><b>George Grosz</b>, <i>Berlin Street</i>, 1931<small>Oil on canvas · Hugo Kastor Fund, 1963 · 63.220 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-489625" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/489625" target="_blank" rel="noopener"><img src="images/art/489625.jpg" width="600" height="326" alt="Max Beckmann, The Beginning" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 24</span><b>Max Beckmann</b>, <i>The Beginning</i>, 1946–49<small>Oil on canvas · Bequest of Miss Adelaide Milton de Groot (1876–1967), 1967 · 67.187.53a-c · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Paul Klee</li>
+          <li>Bauhaus</li>
+          <li>George Grosz</li>
+          <li>Max Beckmann</li>
+          <li>Bwa</li>
+          <li>Bambara</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-06">
+        <div class="art-ch-num" aria-hidden="true">06</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1930s–1951</span>Paris · Nice</p>
+          <h3 class="art-ch-title"><span data-cut-font="white">mature</span></h3>
+          <p class="art-ch-sub" data-reveal>The Mature Work of Matisse and Picasso</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>The work of Picasso and Matisse continued to reflect the influence of African aesthetics well into the mid-twentieth century, and important aspects of this later influence have been disclosed by recent scholarship. Some of Picasso’s most significant early sculptural works, and his monumental 1930s busts of his young mistress Marie-Thérèse, have been linked, respectively, to Grebo and Nimba masks in his collection of African sculpture. Matisse, whose family had been weavers for generations, owned several Kuba cloths <a class="art-ref" href="#fig-318398" data-fig="318398">fig.&nbsp;25</a> from Central Africa, as well as opulent fabrics from North Africa and eastern Europe.</p>
+          <div class="art-gallery is-single">
+            <figure class="art-fig" id="fig-318398" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/318398" target="_blank" rel="noopener"><img src="images/art/318398.jpg" width="600" height="343" alt="Kuba artist, Double Prestige Panel" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 25</span><b>Kuba artist</b>, <i>Double Prestige Panel</i>, late 19th–mid 20th century<small>Raffia palm fiber, vegetable dye · Gift of William B. Goldstein,1999 · 1999.522.15 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>Kuba cloths had been shown in early African art shows in Paris that Matisse may have attended, and several remained in his collection at his death. These handcrafted nineteenth-century fabrics from the Democratic Republic of the Congo were woven from raffia palm fibers and used in dowries; the larger ones served as festive attire at funerals. Matisse’s correspondence indicates their inspiration for the paper cutouts, such as the 1951 <em>Snow Flowers</em> <a class="art-ref" href="#fig-490000" data-fig="490000">fig.&nbsp;26</a>, that were his final major works. These collages blend Matisse’s vivid color palette with the allover patterning of the textiles to produce abstract floral forms free-floating in space, creating perspectival shifts between foreground and background. After hanging panels of the Kuba textiles across his studio walls, Matisse wrote in letters to his sister that he often looked at them for long periods, waiting for something to come to him.</p>
+          <div class="art-gallery is-single">
+            <figure class="art-fig is-small" id="fig-490000" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/490000" target="_blank" rel="noopener"><img src="images/art/490000.jpg" width="282" height="600" alt="Henri Matisse, Snow Flowers" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 26</span><b>Henri Matisse</b>, <i>Snow Flowers</i>, 1951<small>Watercolor and gouache on cut and pasted papers · Jacques and Natasha Gelman Collection, 1998 · 1999.363.46 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>Africa Direct notes that Matisse took from African sources less directly than Picasso; his simplified forms and saturated colour drew on many non-Western traditions. It sets his late cut-outs for <em>Verve</em> <a class="art-ref" href="#fig-ad07" data-fig="ad07">fig.&nbsp;27</a> beside a Fante Asafo company banner from Ghana <a class="art-ref" href="#fig-ad08" data-fig="ad08">fig.&nbsp;28</a> and a Kuba appliquéd raffia textile <a class="art-ref" href="#fig-ad15" data-fig="ad15">fig.&nbsp;29</a>, whose flat, cut shapes speak the same language.</p>
+          </aside>
+          <div class="art-gallery">
+            <figure class="art-fig is-ad" id="fig-ad07" data-reveal>
+              <span class="art-fig-frame"><img src="images/art/ad/ad07.jpg" width="1000" height="672" alt="Henri Matisse, Design for Verve" loading="lazy"></span>
+              <figcaption><span class="art-fig-no">fig. 27</span><b>Henri Matisse</b>, <i>Design for Verve</i><small>Cut-out · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad08" data-reveal>
+              <a href="https://africadirect.com/products/rare-asafo-banner-frankaa-with-applique-ghana-300x39-inch-sidley-collection" target="_blank" rel="noopener"><img src="images/art/ad/ad08.jpg" width="1000" height="1000" alt="Fante artist, Asafo company banner (frankaa) with Tree of Life, detail" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 28</span><b>Fante artist</b>, <i>Asafo company banner (frankaa) with Tree of Life, detail</i><small>Appliqué cloth · Ghana · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad15" data-reveal>
+              <a href="https://africadirect.com/products/kuba-appliqued-raffia-textile-congo-174x24-inch" target="_blank" rel="noopener"><img src="images/art/ad/ad15.jpg" width="1000" height="1000" alt="Kuba artist, Appliquéd raffia textile" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 29</span><b>Kuba artist</b>, <i>Appliquéd raffia textile</i><small>Democratic Republic of the Congo · Object photographed by Africa Direct · via Africa Direct</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Grebo</li>
+          <li>Nimba</li>
+          <li>Kuba</li>
+          <li>Asafo</li>
+          <li>Marie-Thérèse Walter</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-07">
+        <div class="art-ch-num" aria-hidden="true">07</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1925–1970s</span>Harlem, New York</p>
+          <h3 class="art-ch-title"><span data-cut-font="red">harlem</span></h3>
+          <p class="art-ch-sub" data-reveal>The Harlem Renaissance and African American Artists</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>By the early twentieth century, African American modernists had joined other American artists in exploring the formal qualities of African art. In 1925, at the height of the Harlem Renaissance, black philosopher Alain Locke argued that African American artists should look to African art as a source of inspiration. A variety of influences informs the work of artists such as Elizabeth Catlett <a class="art-ref" href="#fig-491320" data-fig="491320">fig.&nbsp;30</a> and Romare Bearden, who came of age in the aftermath of this important period in black cultural history. Bearden studied under George Grosz in New York; in <em>The Woodshed</em> <a class="art-ref" href="#fig-480708" data-fig="480708">fig.&nbsp;31</a>, from 1969, he composed Dadaist-inflected collages from materials including fragmented photographs of African sculpture. This method was elaborated in <em>The Block</em> <a class="art-ref" href="#fig-481891" data-fig="481891">fig.&nbsp;32</a>, an epic-scale celebration of everyday life in a Harlem neighborhood.</p>
+          <div class="art-gallery">
+            <figure class="art-fig" id="fig-491320" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/491320" target="_blank" rel="noopener"><img src="images/art/491320.jpg" width="467" height="600" alt="Elizabeth Catlett, Mother and Child" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 30</span><b>Elizabeth Catlett</b>, <i>Mother and Child</i>, 1944<small>Lithograph · Gift of Reba and Dave Williams, 1999 · 1999.529.34 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-480708" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/480708" target="_blank" rel="noopener"><img src="images/art/480708.jpg" width="600" height="478" alt="Romare Bearden, The Woodshed" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 31</span><b>Romare Bearden</b>, <i>The Woodshed</i>, 1969<small>Cut and pasted printed and colored papers, photostats, cloth, graphite, and sprayed ink on Masonite · George A. Hearn Fund, 1970 · 1970.19 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-481891" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/481891" target="_blank" rel="noopener"><img src="images/art/481891.jpg" width="600" height="136" alt="Romare Bearden, The Block" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 32</span><b>Romare Bearden</b>, <i>The Block</i>, 1971<small>Cut and torn pasted printed, colored and painted papers, metallic papers, graphite, porous-point pen, watercolor, gouache, and ink on Masonite · Gift of Mr. and Mrs. Samuel Shore, 1978 · 1978.61.1-.6 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>For artists of the Harlem Renaissance, Africa Direct emphasises, African art meant pride and empowerment rather than novelty. Aaron Douglas built his murals from geometric forms and simplified silhouettes that recall African sculpture <a class="art-ref" href="#fig-ad09" data-fig="ad09">fig.&nbsp;33</a>; Augusta Savage joined African traditions with African American expression <a class="art-ref" href="#fig-ad10" data-fig="ad10">fig.&nbsp;34</a>, most famously in <em>Lift Every Voice and Sing</em> (1939); and Romare Bearden worked African elements into collage narratives of struggle, resilience and joy <a class="art-ref" href="#fig-ad12" data-fig="ad12">fig.&nbsp;35</a>.</p>
+          </aside>
+          <div class="art-gallery">
+            <figure class="art-fig is-ad" id="fig-ad09" data-reveal>
+              <a href="https://eportfolios.macaulay.cuny.edu/nycarts2017/2017/10/23/aaron-douglas-1899-1979/" target="_blank" rel="noopener"><img src="images/art/ad/ad09.jpg" width="1000" height="428" alt="Aaron Douglas, An Idyll of the Deep South" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 33</span><b>Aaron Douglas</b>, <i>An Idyll of the Deep South</i>, 1934<small>From the mural cycle Aspects of Negro Life · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad10" data-reveal>
+              <a href="https://digitalcollections.nypl.org/items/65bf05a0-71af-0136-58b9-007a4ee0c219" target="_blank" rel="noopener"><img src="images/art/ad/ad10.jpg" width="805" height="1000" alt="Augusta Savage, Pumbaa" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 34</span><b>Augusta Savage</b>, <i>Pumbaa</i><small>Photograph · New York Public Library Digital Collections · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad12" data-reveal>
+              <a href="https://www.artnet.com/artists/romare-bearden/the-flower-girl-9POeePxjloJmMG0n_RKvaw2" target="_blank" rel="noopener"><img src="images/art/ad/ad12.jpg" width="661" height="1000" alt="Romare Bearden, The Flower Girl" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 35</span><b>Romare Bearden</b>, <i>The Flower Girl</i><small>via Africa Direct</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Alain Locke</li>
+          <li>Aaron Douglas</li>
+          <li>Augusta Savage</li>
+          <li>Elizabeth Catlett</li>
+          <li>Romare Bearden</li>
+        </ul>
+      </article>
+      <article class="art-ch" id="art-08">
+        <div class="art-ch-num" aria-hidden="true">08</div>
+        <header class="art-ch-head">
+          <p class="art-ch-kicker"><span class="art-year">1940s → today</span>Havana · Bamako · Nsukka</p>
+          <h3 class="art-ch-title"><span data-cut-font="white">legacy</span></h3>
+          <p class="art-ch-sub" data-reveal>Legacy for Postwar and Contemporary Art</p>
+        </header>
+        <div class="art-ch-body">
+          <p data-reveal>The Afro-Cuban artist Wifredo Lam, who was closely involved with the Surrealists in Paris, and whose dealer was Pierre Matisse, painted hybrid figures, such as in the 1942 <em>Goddess with Foliage</em> <a class="art-ref" href="#fig-492777" data-fig="492777">fig.&nbsp;36</a>, blending an uncanny Surrealist sensibility with African figural styles and references to spirituality. Several members of the postwar Abstract Expressionists, including the sculptor David Smith and the painter Adolph Gottlieb, were known to have viewed and collected African sculpture as their abstract styles evolved.</p>
+          <div class="art-gallery is-single">
+            <figure class="art-fig" id="fig-492777" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/492777" target="_blank" rel="noopener"><img src="images/art/492777.jpg" width="495" height="600" alt="Wifredo Lam, Goddess with Foliage" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 36</span><b>Wifredo Lam</b>, <i>Goddess with Foliage</i>, 1942<small>Gouache on paper · The Pierre and Maria-Gaetana Matisse Collection, 2002 · 2002.456.32 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <p data-reveal>In the contemporary postcolonial era, the influence of traditional African aesthetics and processes is so profoundly embedded in artistic practice that it is only rarely evoked as such. The increasing globalization of the art world, which now includes contemporary African artists such as Malian photographer Seydou Keïta <a class="art-ref" href="#fig-508077" data-fig="508077">fig.&nbsp;37</a> and Ghana-born sculptor El Anatsui <a class="art-ref" href="#fig-319872" data-fig="319872">fig.&nbsp;38</a>, renders increasingly moot any term that assumes a distinct divide between Western and non-Western art. The Primitivist worldview is being relegated to the past. It is in efforts to understand the full spectrum of the aesthetic foundations for early modernism that an investigation of African influences in modern art remains relevant today.</p>
+          <div class="art-gallery">
+            <figure class="art-fig is-small" id="fig-508077" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/508077" target="_blank" rel="noopener"><img src="images/art/508077.jpg" width="106" height="150" alt="Seydou Keïta, Untitled [Seated Woman with Chevron Print Dress]" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 37</span><b>Seydou Keïta</b>, <i>Untitled [Seated Woman with Chevron Print Dress]</i>, 1956, printed 1997<small>Gelatin silver print · Purchase, Joseph and Ceil Mazer Foundation Inc. Gift, 1997 · 1997.364 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+            <figure class="art-fig" id="fig-319872" data-reveal>
+              <a href="https://www.metmuseum.org/art/collection/search/319872" target="_blank" rel="noopener"><img src="images/art/319872.jpg" width="600" height="437" alt="El Anatsui, Between Earth and Heaven" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 38</span><b>El Anatsui</b>, <i>Between Earth and Heaven</i>, 2006<small>Aluminum, copper wire · Purchase, Fred M. and Rita Richman, Noah-Sadie K. Wachtel Foundation Inc., David and Holly Ross, Doreen and Gilbert Bassin Family Foundation and William B. Goldstein Gifts, 2007 · 2007.96 · The Metropolitan Museum of Art</small></figcaption>
+            </figure>
+          </div>
+          <aside class="art-ad" data-reveal>
+            <p class="art-ad-label"><span>Africa Direct</span> · The Influence of African Art on Modern Artists and Design (2025)</p>
+            <p>Africa Direct closes with artists working on the global stage: Seydou Keïta, whose black-and-white studio portraits recorded everyday life in Bamako <a class="art-ref" href="#fig-ad16" data-fig="ad16">fig.&nbsp;39</a>, and El Anatsui, whose monumental hangings of flattened bottle caps and discarded metal carry histories of trade, consumption and identity <a class="art-ref" href="#fig-ad14" data-fig="ad14">fig.&nbsp;40</a>.</p>
+            <p>In its view, the abstraction, symbolism and spirituality of African art remain a cornerstone of modern art and design — no longer a “source” for others, but a living tradition that keeps redefining both.</p>
+          </aside>
+          <div class="art-gallery">
+            <figure class="art-fig is-ad" id="fig-ad16" data-reveal>
+              <a href="https://smarthistory.org/seydou-keita-untitled/" target="_blank" rel="noopener"><img src="images/art/ad/ad16.jpg" width="1000" height="712" alt="Seydou Keïta, Untitled (portrait)" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 39</span><b>Seydou Keïta</b>, <i>Untitled (portrait)</i><small>Gelatin silver print · via Africa Direct</small></figcaption>
+            </figure>
+            <figure class="art-fig is-ad" id="fig-ad14" data-reveal>
+              <a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/collezione-d_arte-contemporanea/sala-34--astrazione-e-sperimentazione-tecnica/el-anatsui--then--the-flashes-of-spirit.html" target="_blank" rel="noopener"><img src="images/art/ad/ad14.jpg" width="944" height="1000" alt="El Anatsui, Then, the Flashes of Spirit" loading="lazy"></a>
+              <figcaption><span class="art-fig-no">fig. 40</span><b>El Anatsui</b>, <i>Then, the Flashes of Spirit</i><small>Vatican Museums, Collection of Contemporary Art · via Africa Direct</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul class="art-names" data-reveal>
+          <li>Wifredo Lam</li>
+          <li>David Smith</li>
+          <li>Adolph Gottlieb</li>
+          <li>Seydou Keïta</li>
+          <li>El Anatsui</li>
+        </ul>
+      </article>
+        </div>
+      </div>
+
+      <footer class="art-end">
+        <div class="art-end-inner" data-reveal>
+          <h4>Sources</h4>
+          <p>Murrell, Denise. “African Influences in Modern Art.” In <em>Heilbrunn Timeline of Art History</em>. New York: The Metropolitan Museum of Art, 2000–. (April 2008) <a href="https://www.metmuseum.org/essays/african-influences-in-modern-art" target="_blank" rel="noopener">Read the essay →</a><br>
+          <span class="art-end-tag">Main text: quoted from the original.</span></p>
+          <p>Africa Direct. “The Influence of African Art on Modern Artists and Design.” March 1, 2025. <a href="https://africadirect.com/blogs/news/the-influence-of-african-art-on-modern-artists-and-design" target="_blank" rel="noopener">Read the post →</a><br>
+          <span class="art-end-tag is-ad">Green boxes: summarized in our own words.</span></p>
+          <h4>Further Reading — The Met</h4>
+          <ul>
+            <li>FitzGerald, Michael. Picasso and American Art. New Haven: Yale University Press, 2006.</li>
+            <li>LaGamma, Alisa, ed. Eternal Ancestors: The Art of the Central African Reliquary. Exhibition catalogue. New York: Metropolitan Museum of Art, 2007. <a href="https://www.metmuseum.org/research/metpublications/Eternal_Ancestors_The_Art_of_the_Central_African_Reliquary" target="_blank" rel="noopener">MetPublications →</a></li>
+            <li>Messinger, Lisa Mintz, Lisa Gail Collins, and Rachel Mustalish. African-American Artists, 1929–1945. Exhibition catalogue. New York: Metropolitan Museum of Art, 2003. <a href="https://www.metmuseum.org/research/metpublications/African_American_Artists_1929_1945_Prints_Drawings_and_Paintings_in_The_Metropolitan_Museum_of_Ar" target="_blank" rel="noopener">MetPublications →</a></li>
+            <li>Matisse, His Art and His Textiles: The Fabric of Dreams. Exhibition catalogue. London: Royal Academy of Arts,, 2004.</li>
+            <li>Rewald, Sabine. Twentieth Century Modern Masters: The Jacques and Natasha Gelman Collection. Exhibition catalogue. New York: Metropolitan Museum of Art, 1989. <a href="https://www.metmuseum.org/research/metpublications/Twentieth_Century_Modern_Masters_The_Jacques_and_Natasha_Gelman_Collection_" target="_blank" rel="noopener">MetPublications →</a></li>
+            <li>Rubin, William, ed. "Primitivism" in 20th Century Art. 2 vols. New York: Museum of Modern Art, 1984.</li>
+            <li>Vogel, Susan M. Primitivism Revisited: After the End of an Idea. New York: Sean Kelly Gallery, 2007.</li>
+          </ul>
+          <h4>References — Africa Direct</h4>
+          <ul>
+            <li>Crow, Thomas. <em>Painters and the Public: A Study in the Development of Modern Art</em>. 2002.</li>
+            <li>Conforti, David. <em>Picasso and African Art: The Influence of Africa on Modern Art</em>. 2010.</li>
+            <li>Lubiana, M. A. <em>The Harlem Renaissance and African-American Art</em>. 2018.</li>
+            <li>Tate Modern. <em>Africa and the Global Impact on Modern Design</em>. 2021.</li>
+          </ul>
+          <p class="art-end-note">Images: The Metropolitan Museum of Art, and Africa Direct (artwork reproductions and photographs of objects). Click an image to open its source page.</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/cutfont.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/art.js"></script>
+</body>
+</html>

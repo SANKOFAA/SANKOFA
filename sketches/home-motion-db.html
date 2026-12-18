@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANKOFA 首頁動效 D+B 設計草圖</title>
+<style>
+  @font-face { font-family: "Sankofa Display"; src: url("../fonts/SankofaDisplay.woff2") format("woff2"); }
+  :root { --red:#E8494C; --black:#2B2A2A; --green:#2E9A5E; --paper:#f3ece0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:#1d1c1c;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  header { padding:44px 0 12px; }
+  h1 { margin:0 0 8px; font-size:32px; }
+  h1 em { font-style:normal; color:var(--red); }
+  header p { margin:4px 0; max-width:860px; line-height:1.75; color:#444; }
+  h2 { font-size:22px; margin:44px 0 14px; }
+
+  /* 主舞台 */
+  .stage { position:relative; aspect-ratio:16/9; background:var(--black); border-radius:14px; overflow:hidden;
+           box-shadow:0 14px 40px #0002; }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .ctrl { display:flex; align-items:center; gap:14px; margin-top:14px; }
+  .ctrl button { border:0; border-radius:20px; padding:8px 16px; background:var(--black); color:#fff;
+                 font-size:14px; cursor:pointer; min-width:92px; }
+  .ctrl input { flex:1; accent-color:var(--red); }
+  .ctrl output { font-variant-numeric:tabular-nums; width:52px; text-align:right; color:#666; font-size:14px; }
+  /* 時間軸：四個階段 */
+  .phases { position:relative; display:flex; height:34px; margin-top:8px; border-radius:8px; overflow:hidden; font-size:13px; }
+  .phases div { display:flex; align-items:center; justify-content:center; color:#fff; white-space:nowrap; }
+  .phases .head { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; background:#fff;
+                  box-shadow:0 0 0 1px #0006; pointer-events:none; }
+
+  /* 分鏡 */
+  .board { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .frame { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 22px #0001; }
+  .frame canvas { display:block; width:100%; aspect-ratio:16/9; background:var(--black); }
+  .frame div { padding:12px 14px 16px; font-size:14px; line-height:1.65; }
+  .frame b { display:block; font-size:15px; margin-bottom:2px; }
+  .frame b span { color:var(--red); margin-right:6px; font-variant-numeric:tabular-nums; }
+
+  /* 規格 */
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:11px 14px; border-bottom:1px solid #eee; line-height:1.6; vertical-align:top; }
+  th { width:170px; background:#faf7f2; font-weight:600; }
+  footer { padding:36px 0 70px; color:#555; line-height:1.8; }
+  @media (max-width: 820px) { .board { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>首頁動效 <em>D + B</em>：滾動 → 對準 → 穿越 → about</h1>
+    <p>首頁一開始的整個畫面就是一段由捲動控制的動畫：球先像齒輪一樣<b>滾動</b>，接著減速、把中央那顆球<b>對準</b>畫面中心並把色帶擺正，然後鏡頭<b>衝進</b>它中間的黑帶，黑帶鋪滿畫面後直接成為 <b>about</b> 板塊的底色。</p>
+    <p>下面的大畫面會自動播放；拖動滑桿可以停在任何一格慢慢看（滑桿就等於使用者的捲軸）。</p>
+  </header>
+
+  <div class="stage"><canvas id="main"></canvas></div>
+  <div class="ctrl">
+    <button id="play" type="button">❚❚ 暫停</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="捲動進度">
+    <output id="pct">0%</output>
+  </div>
+  <div class="phases" id="phases">
+    <div style="flex:45;background:#E8494C">① 滾動 Roll</div>
+    <div style="flex:15;background:#a8423f">② 對準</div>
+    <div style="flex:30;background:#1d1c1c">③ 穿越 Dive</div>
+    <div style="flex:10;background:#2E9A5E">④ about</div>
+    <span class="head" id="head"></span>
+  </div>
+
+  <h2>分鏡</h2>
+  <div class="board" id="board"></div>
+
+  <h2>規格（做進正式首頁時的設定）</h2>
+  <table>
+    <tr><th>捲動長度</th><td>首頁頂部做成一段約 <b>350vh</b> 的「黏住」區塊（畫面固定、只有動畫在走），捲完 350vh 剛好進入 about；about 之後恢復正常捲動。</td></tr>
+    <tr><th>① 滾動 0–45%</th><td>和現在一樣相鄰排反向移動，但每顆球依移動距離旋轉（移動距離 ÷ 半徑 = 轉角），看起來是真的在滾。球之間只露出純黑，不再有條紋。</td></tr>
+    <tr><th>② 對準 45–60%</th><td>移動減速（ease-out），停在「中央那顆球剛好在畫面中心」的位置；所有球的旋轉同時補到最近的整圈，色帶回到水平的「紅／黑／綠」。</td></tr>
+    <tr><th>③ 穿越 60–90%</th><td>以那顆球的中心為焦點放大（指數縮放，速度感均勻），紅帶從上方、綠帶從下方滑出畫面，最後黑帶鋪滿全畫面。</td></tr>
+    <tr><th>④ about 90–100%</th><td>about 標題（彩色立體字型）與內文從下方淡入；之後的 about 內容正常往下捲。</td></tr>
+    <tr><th>Logo</th><td>開場在畫面中央，滾動前段縮小停到頂部（沿用現在的 logo 動效），進入 about 時保持在頂部。</td></tr>
+    <tr><th>反向捲動</th><td>全部由捲動位置決定，往回捲就倒著播放：從 about 退出黑帶、球再滾回來。</td></tr>
+    <tr><th>手機</th><td>球放大一些（一排約 3 顆），黏住區塊縮短到約 250vh，旋轉與縮放幅度不變。</td></tr>
+    <tr><th>減少動態效果</th><td>系統設定開啟「減少動態效果」時：不滾動、不縮放，球靜止，往下捲直接淡入 about。</td></tr>
+    <tr><th>效能</th><td>改用一張 canvas 畫全部的球（現在是上百個 div），每一格只重畫一次，手機也能維持流暢。</td></tr>
+  </table>
+
+  <footer>
+    看完後告訴我要不要調整：例如滾動要更快或更慢、對準後要不要停頓久一點、穿越時要不要加一點旋轉、about 標題要用什麼字。確定後我就開始做進正式首頁，順便把 about 板塊的版面一起做出來。
+  </footer>
+</div>
+
+<script>
+const C = { red:'#E8494C', black:'#2B2A2A', green:'#2E9A5E' };
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+const logo = new Image(); logo.src = '../images/logo.png';
+
+/* 一顆三色球（可旋轉） */
+function ball(ctx, x, y, r, a) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  const h = 2 * r / 3;
+  ctx.fillStyle = C.red;   ctx.fillRect(-r - 1, -r - 1, 2 * r + 2, h + 1.5);
+  ctx.fillStyle = C.black; ctx.fillRect(-r - 1, -r + h, 2 * r + 2, h);
+  ctx.fillStyle = C.green; ctx.fillRect(-r - 1, -r + 2 * h - 0.5, 2 * r + 2, h + 1.5);
+  ctx.restore();
+}
+
+/* 依捲動進度 p（0~1）畫出一整格 */
+function render(ctx, w, h, p) {
+  const pitch = w / 4.5, r = pitch * 1.24 / 2;
+  const cx = w / 2, cy = h / 2;
+  const cols = Math.ceil(w / pitch) + 3, rows = Math.ceil(h / pitch) + 5;
+
+  // ① ② 滾動距離：前 60% 走完，後段減速；終點讓偶數排有一顆球的中心剛好在 cy
+  const S_end = 5 * pitch + (((cy % pitch) + pitch) % pitch);
+  const S = S_end * easeOut(clamp(p / 0.6));
+  const level = smooth(0.42, 0.6, p);                // 色帶回正
+  // 目標球：最靠近中央的偶數排（偶數排疊在最上層）
+  const fc = 2 * Math.round((cx / pitch + 0.5) / 2);
+  const fx = (fc - 1) * pitch + pitch / 2;
+  const pan = smooth(0.45, 0.62, p);                 // 鏡頭平移到目標球
+
+  // ③ 穿越：放大到黑帶蓋滿畫面
+  const kMax = Math.max(w / (1.886 * r), h / (2 * r / 3)) * 1.12;
+  const q = smooth(0.6, 0.9, p);
+  const k = Math.pow(kMax, q);
+
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, w, h);
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(k, k);
+  ctx.translate(-(cx + (fx - cx) * pan), -cy);
+
+  const drawCol = c => {
+    const dir = c % 2 ? -1 : 1, base = c % 2 ? pitch / 2 : 0;
+    const off = (((base + S * dir) % pitch) + pitch) % pitch;
+    const x = (c - 1) * pitch + pitch / 2;
+    const aEnd = S_end * dir / r;
+    const ang = S * dir / r + (Math.round(aEnd / TAU) * TAU - aEnd) * level;
+    for (let i = 0; i < rows; i++) {
+      const y = (i - 3) * pitch + off;
+      // 對準開始後，目標球（目標排中最靠近中央的那顆）留到最後畫，並微微放大
+      if (c === fc && pan > 0 && Math.abs(y - cy) < pitch / 2) { target = [x, y, ang]; continue; }
+      ball(ctx, x, y, r, ang);
+    }
+  };
+  let target = null;
+  for (let c = 1; c < cols; c += 2) drawCol(c);      // 奇數排在下層
+  for (let c = 0; c < cols; c += 2) if (c !== fc) drawCol(c);
+  drawCol(fc);                                       // 目標排最上層
+  if (target) {                                      // 目標球蓋在所有球上面，加陰影浮起來
+    ctx.save();
+    ctx.shadowColor = `rgba(0,0,0,${0.55 * pan})`; ctx.shadowBlur = r * 0.35 * k; ctx.shadowOffsetY = r * 0.08 * k;
+    ctx.beginPath(); ctx.arc(target[0], target[1], r * (1 + 0.12 * pan) - 1, 0, TAU); ctx.fillStyle = C.black; ctx.fill();
+    ctx.restore();
+    ball(ctx, target[0], target[1], r * (1 + 0.12 * pan), target[2]);
+  }
+  ctx.restore();
+
+  // Logo：開場在中央 → 縮小停到頂部
+  if (logo.complete && logo.naturalWidth) {
+    const d = smooth(0.02, 0.25, p);
+    const lw = w * (0.46 + (0.13 - 0.46) * d);
+    const lh = lw * logo.naturalHeight / logo.naturalWidth;
+    const ly = (cy - lh / 2) * (1 - d) + h * 0.03 * d;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = lw * 0.05; ctx.shadowOffsetY = lw * 0.02;
+    ctx.drawImage(logo, cx - lw / 2, ly, lw, lh); ctx.restore();
+  }
+
+  // ④ about 淡入
+  const a = smooth(0.88, 0.98, p);
+  if (a > 0) {
+    const y = cy + (1 - a) * h * 0.06;
+    ctx.globalAlpha = a; ctx.textAlign = 'center';
+    ctx.font = `${w * 0.1}px "Sankofa Display", Georgia, serif`;
+    ctx.fillText('ABOUT', cx, y - h * 0.02);      // 彩色字型：fillStyle 不影響顏色
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.font = `${w * 0.019}px -apple-system, "PingFang TC", sans-serif`;
+    ctx.fillText('Sankofa：回頭拾起過去，才能走向未來（about 內文放這裡）', cx, y + h * 0.1);
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    for (let i = 0; i < 3; i++) ctx.fillRect(cx - w * (0.22 - i * 0.04), y + h * (0.16 + i * 0.05), w * (0.44 - i * 0.08), h * 0.016);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ===== 主舞台 ===== */
+const main = document.getElementById('main'), mctx = main.getContext('2d');
+const scrub = document.getElementById('scrub'), pct = document.getElementById('pct');
+const playBtn = document.getElementById('play'), head = document.getElementById('head');
+let p = 0, playing = true, dir = 1;
+function fit(cv) {
+  const dpr = Math.min(2, devicePixelRatio || 1), b = cv.getBoundingClientRect();
+  cv.width = b.width * dpr; cv.height = b.height * dpr;
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [b.width, b.height];
+}
+let [mw, mh] = fit(main);
+
+const startP = +(new URLSearchParams(location.search).get('p') ?? NaN);  // 測試用：?p=0.5 停在某一格
+if (!isNaN(startP)) { p = startP; playing = false; scrub.value = p * 1000; }
+function setPlaying(v) { playing = v; playBtn.textContent = v ? '❚❚ 暫停' : '▶ 播放'; }
+setPlaying(playing);
+playBtn.onclick = () => setPlaying(!playing);
+scrub.oninput = () => { setPlaying(false); p = scrub.value / 1000; };
+
+let last = performance.now(), hold = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) {
+    if (hold > 0) hold -= dt;
+    else {
+      p += dir * dt / (dir > 0 ? 7 : 4);             // 往下 7 秒、倒帶 4 秒
+      if (p >= 1) { p = 1; dir = -1; hold = 1.6; }
+      if (p <= 0) { p = 0; dir = 1; hold = 0.8; }
+    }
+    scrub.value = p * 1000;
+  }
+  pct.textContent = Math.round(p * 100) + '%';
+  head.style.left = p * 100 + '%';
+  render(mctx, mw, mh, p);
+  requestAnimationFrame(loop);
+}
+
+/* ===== 分鏡 ===== */
+const FRAMES = [
+  [0,    '開場', 'logo 在中央，三色球靜止排列，球之間只有純黑。'],
+  [0.25, '滾動', '相鄰排反向移動、每顆球跟著滾，色帶轉成斜紋，logo 縮到頂部。'],
+  [0.52, '對準', '減速；中央那顆球停到畫面中心，所有色帶慢慢擺回水平。'],
+  [0.7,  '穿越', '鏡頭衝進中央那顆球，周圍的球被推出畫面。'],
+  [0.84, '黑帶', '紅帶從上方、綠帶從下方滑出，黑帶即將鋪滿畫面。'],
+  [1,    'about', '黑帶成為 about 的底色，標題與內文從下方淡入。'],
+];
+const board = document.getElementById('board');
+const frames = FRAMES.map(([fp, t, d]) => {
+  const el = document.createElement('div'); el.className = 'frame';
+  el.innerHTML = `<canvas></canvas><div><b><span>${Math.round(fp * 100)}%</span>${t}</b>${d}</div>`;
+  el.onclick = () => { setPlaying(false); p = fp; scrub.value = fp * 1000; };
+  el.style.cursor = 'pointer';
+  board.appendChild(el);
+  return { cv: el.querySelector('canvas'), fp };
+});
+function drawFrames() {
+  for (const f of frames) { const [w, h] = fit(f.cv); render(f.cv.getContext('2d'), w, h, f.fp); }
+}
+
+addEventListener('resize', () => { [mw, mh] = fit(main); drawFrames(); });
+Promise.all([
+  document.fonts.load('40px "Sankofa Display"', 'ABOUT').catch(() => {}),
+  new Promise(r => { logo.onload = logo.onerror = r; if (logo.complete) r(); }),
+]).then(() => { drawFrames(); requestAnimationFrame(loop); });
+</script>
+</body>
+</html>

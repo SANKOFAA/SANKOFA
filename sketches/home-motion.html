@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANKOFA 首頁動效草圖</title>
+<style>
+  :root { --red:#E8494C; --black:#2B2A2A; --green:#2E9A5E; --paper:#f3ece0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:#1d1c1c;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  header { max-width:1240px; margin:0 auto; padding:48px 24px 8px; }
+  h1 { margin:0 0 8px; font-size:34px; letter-spacing:.02em; }
+  header p { margin:4px 0; max-width:820px; line-height:1.7; color:#444; }
+  .fix { display:inline-block; margin-top:10px; padding:8px 14px; border-left:4px solid var(--green);
+         background:#fff8; font-size:14px; line-height:1.6; }
+  .grid { max-width:1240px; margin:0 auto; padding:24px; display:grid;
+          grid-template-columns:repeat(auto-fill, minmax(360px,1fr)); gap:28px; }
+  .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 8px 30px #0001; display:flex; flex-direction:column; }
+  .stage { position:relative; aspect-ratio: 16/10; background:var(--black); cursor:crosshair; }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .tag { position:absolute; left:12px; top:10px; width:40px; height:40px; border-radius:50%;
+         background:#fff; color:var(--black); font-weight:800; font-size:20px;
+         display:grid; place-items:center; z-index:2; }
+  .scrollbar { position:absolute; right:6px; top:8px; bottom:8px; width:4px; border-radius:2px; background:#fff3; z-index:2; }
+  .scrollbar i { position:absolute; left:0; right:0; height:22%; border-radius:2px; background:#fffc; }
+  .txt { padding:16px 18px 20px; }
+  .txt h2 { margin:0 0 6px; font-size:20px; }
+  .txt h2 small { font-weight:400; color:#888; font-size:13px; margin-left:6px; }
+  .txt p { margin:6px 0; font-size:14px; line-height:1.7; color:#333; }
+  .meter { display:flex; gap:16px; font-size:12px; color:#666; margin-top:10px; }
+  .meter b { letter-spacing:2px; color:var(--red); font-weight:400; }
+  footer { max-width:1240px; margin:0 auto; padding:8px 24px 60px; color:#555; font-size:14px; line-height:1.7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>首頁動效草圖 · 六個方案</h1>
+  <p>每個方塊都在自動播放「模擬捲動」（右邊白色小條是模擬的捲軸位置）。<b>把滑鼠移進方塊</b>就改用你的滑鼠上下移動來當作捲動，可以親手試手感。</p>
+  <p>六個方案都保留「上紅、中黑、下綠」的三色圓球概念；方案可以混搭（例如 A + F）。</p>
+  <div class="fix">共通修正：拿掉背景的黑綠橫條紋，球與球之間只露出純黑底（#2B2A2A，等於球中間那一道黑），所以不管怎麼移動都不會再出現條紋。</div>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  選好之後告訴我代號（例如「B」或「A+F」），以及想要的強度（更收斂／更誇張），我再做進正式首頁。<br>
+  手機版會自動降低強度；系統開啟「減少動態效果」時會改成靜止。
+</footer>
+
+<script>
+const C = { red:'#E8494C', black:'#2B2A2A', green:'#2E9A5E' };
+const TAU = Math.PI * 2;
+
+/* 畫一顆三色球：中心 (x,y)、半徑 r、旋轉 a、橫縱縮放 sx/sy、色帶位移 band（0~1 循環） */
+function ball(ctx, x, y, r, a = 0, sx = 1, sy = 1, band = 0) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(a); ctx.scale(sx, sy);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  const h = (2 * r) / 3, cols = [C.red, C.black, C.green];
+  const off = ((band % 1) + 1) % 1 * 2 * r;      // 色帶向下流動
+  for (let k = -3; k < 3; k++) {
+    ctx.fillStyle = cols[((k % 3) + 3) % 3];
+    ctx.fillRect(-r - 1, -r + k * h + off - 0.5, 2 * r + 2, h + 1);
+  }
+  ctx.restore();
+}
+
+/* 每個方案共用：網格（和正式首頁一樣：豎排、奇數排錯開半顆、球比間距大 1.24 倍） */
+function gridInfo(w, h, across = 4.5) {
+  const pitch = w / across, d = pitch * 1.24;
+  return { pitch, r: d / 2, cols: Math.ceil(w / pitch) + 2, rows: Math.ceil(h / pitch) + 4 };
+}
+
+const DEMOS = [
+  {
+    id: 'A', name: '波浪 Wave', en: 'sine ripple',
+    desc: '捲動時每一排不只上下移，還帶著一道橫向傳遞的正弦波；捲得越快波越大，球也會被「拉長」，停下來時像果凍一樣回彈。',
+    flow: 5, bold: 3,
+    draw(ctx, w, h, s, v, t) {
+      const g = gridInfo(w, h), amp = Math.min(1, Math.abs(v) / 900);
+      const stretch = 1 + amp * 0.28;
+      for (let c = 0; c < g.cols; c++) {
+        const dir = c % 2 ? -1 : 1, base = c % 2 ? g.pitch / 2 : 0;
+        const wave = Math.sin(c * 0.9 - s * 0.012) * g.pitch * (0.15 + amp * 0.6);
+        const off = ((base + s * 0.4 * dir + wave) % g.pitch + g.pitch) % g.pitch;
+        const x = (c - 1) * g.pitch + g.pitch / 2;
+        for (let i = 0; i < g.rows; i++)
+          ball(ctx, x, (i - 2) * g.pitch + off, g.r, 0, 1 / Math.sqrt(stretch), stretch);
+      }
+    },
+  },
+  {
+    id: 'B', name: '滾動 Roll', en: 'rolling spheres',
+    desc: '每顆球像輪子一樣「滾」：排往下走時球順時針轉、往上走時逆時針轉，紅黑綠三道色帶跟著旋轉成斜紋，整片畫面像齒輪互相咬合。',
+    flow: 4, bold: 4,
+    draw(ctx, w, h, s, v, t) {
+      const g = gridInfo(w, h);
+      for (let c = 0; c < g.cols; c++) {
+        const dir = c % 2 ? -1 : 1, base = c % 2 ? g.pitch / 2 : 0;
+        const off = ((base + s * 0.4 * dir) % g.pitch + g.pitch) % g.pitch;
+        const x = (c - 1) * g.pitch + g.pitch / 2;
+        const ang = (s * 0.4 * dir) / g.r;           // 走多遠就轉多少（真的在滾）
+        for (let i = 0; i < g.rows; i++)
+          ball(ctx, x, (i - 2) * g.pitch + off, g.r, ang);
+      }
+    },
+  },
+  {
+    id: 'C', name: '爆散聚合 Burst', en: 'scatter & regroup',
+    desc: '開始捲動的瞬間，所有球從 logo 位置向外炸開、一邊旋轉；停下來後用彈簧效果「啪」地吸回整齊的網格。最大膽、最有衝擊力。',
+    flow: 3, bold: 5,
+    draw(ctx, w, h, s, v, t, st) {
+      const g = gridInfo(w, h, 5);
+      st.e = (st.e || 0); st.ev = (st.ev || 0);
+      const target = Math.min(1, Math.abs(v) / 700);
+      st.ev += (target - st.e) * 0.12; st.ev *= 0.78; st.e += st.ev;   // 彈簧：會過衝再回來
+      const cx = w / 2, cy = h / 2;
+      for (let c = 0; c < g.cols; c++) {
+        const base = c % 2 ? g.pitch / 2 : 0;
+        for (let i = 0; i < g.rows; i++) {
+          const x0 = (c - 1) * g.pitch + g.pitch / 2, y0 = (i - 2) * g.pitch + base;
+          const dx = x0 - cx, dy = y0 - cy, dist = Math.hypot(dx, dy) || 1;
+          const push = st.e * (25 + dist * 0.38);
+          const x = x0 + dx / dist * push, y = y0 + dy / dist * push;
+          ball(ctx, x, y, g.r * (1 - st.e * 0.25), st.e * (c % 2 ? -1.2 : 1.2) * (1 + i * 0.1));
+        }
+      }
+    },
+  },
+  {
+    id: 'D', name: '穿越 Zoom-through', en: 'dive into the ball',
+    desc: '捲動時鏡頭朝畫面中央那顆球「衝進去」：球越放越大直到中間那道黑帶塞滿整個畫面，順勢變成下方 about 板塊的底色——動畫本身就是進入 about 的轉場。',
+    flow: 4, bold: 5,
+    draw(ctx, w, h, s, v, t, st, p) {
+      const g = gridInfo(w, h);
+      const k = Math.pow(p, 3) * 14 + 1;           // p：0~1 的捲動進度
+      const cx = w / 2, cy = h / 2;
+      // 找最靠近畫面中央、且疊在最上層（偶數排）的那顆球，鏡頭朝它中間的黑帶衝進去
+      const fc = 2 * Math.round((cx / g.pitch + 0.5) / 2);
+      const fx = (fc - 1) * g.pitch + g.pitch / 2;
+      const fy = Math.round(cy / g.pitch + 2) * g.pitch - 2 * g.pitch;
+      const ease = Math.min(1, p * 3);               // 前段先把那顆球拉到畫面中央
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.rotate(p * 0.35);
+      ctx.translate(-(cx + (fx - cx) * ease), -(cy + (fy - cy) * ease));
+      for (let c = 0; c < g.cols; c++) {
+        if (c === fc) continue;
+        const base = c % 2 ? g.pitch / 2 : 0;
+        for (let i = 0; i < g.rows; i++) ball(ctx, (c - 1) * g.pitch + g.pitch / 2, (i - 2) * g.pitch + base, g.r);
+      }
+      for (let i = 0; i < g.rows; i++) ball(ctx, fx, (i - 2) * g.pitch, g.r);  // 目標那排最後畫，保證在最上層
+      ctx.restore();
+      if (p > 0.82) {                               // 進入 about
+        const a = Math.min(1, (p - 0.82) / 0.12);
+        ctx.fillStyle = `rgba(43,42,42,${a})`; ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = a; ctx.fillStyle = '#fff';
+        ctx.font = `800 ${w * 0.09}px -apple-system, sans-serif`; ctx.textAlign = 'center';
+        ctx.fillText('ABOUT', cx, cy + w * 0.03);
+        ctx.font = `${w * 0.026}px -apple-system, sans-serif`; ctx.fillStyle = '#E8494C';
+        ctx.fillText('about 板塊從這裡接上', cx, cy + w * 0.08);
+        ctx.globalAlpha = 1;
+      }
+    },
+    progress: true,
+  },
+  {
+    id: 'E', name: '磁場 Magnet', en: 'cursor field',
+    desc: '除了捲動，球也會回應滑鼠：靠近游標的球被吸過去、放大並轉向游標，離開後慢慢回位。畫面一直「活著」，就算不捲動也有東西在動。',
+    flow: 5, bold: 3,
+    draw(ctx, w, h, s, v, t, st, p, m) {
+      const g = gridInfo(w, h);
+      const mx = m ? m.x : w / 2 + Math.cos(t * 0.7) * w * 0.3;
+      const my = m ? m.y : h / 2 + Math.sin(t * 1.1) * h * 0.3;
+      for (let c = 0; c < g.cols; c++) {
+        const dir = c % 2 ? -1 : 1, base = c % 2 ? g.pitch / 2 : 0;
+        const off = ((base + s * 0.25 * dir) % g.pitch + g.pitch) % g.pitch;
+        const x0 = (c - 1) * g.pitch + g.pitch / 2;
+        for (let i = 0; i < g.rows; i++) {
+          const y0 = (i - 2) * g.pitch + off;
+          const dx = mx - x0, dy = my - y0, dist = Math.hypot(dx, dy);
+          const f = Math.exp(-(dist * dist) / (2 * (g.pitch * 1.3) ** 2));
+          ball(ctx, x0 + dx * f * 0.35, y0 + dy * f * 0.35, g.r * (1 + f * 0.35),
+               Math.atan2(dy, dx) * f * 0.6);
+        }
+      }
+    },
+  },
+  {
+    id: 'F', name: '色帶流動 Flow', en: 'bands inside',
+    desc: '球的位置固定不動，改成球「裡面」的紅黑綠色帶在流動；相鄰排方向相反、各排速度略有差，像一整片會流動的布料。最安靜、最流暢，也最省效能。',
+    flow: 5, bold: 2,
+    draw(ctx, w, h, s, v, t) {
+      const g = gridInfo(w, h);
+      for (let c = 0; c < g.cols; c++) {
+        const dir = c % 2 ? -1 : 1, base = c % 2 ? g.pitch / 2 : 0;
+        const x = (c - 1) * g.pitch + g.pitch / 2;
+        for (let i = 0; i < g.rows; i++)
+          ball(ctx, x, (i - 2) * g.pitch + base, g.r, 0, 1, 1,
+               (s * dir * (1 + (c % 3) * 0.15)) / (g.r * 2.2) + i * 0.08);
+      }
+    },
+  },
+];
+
+/* ===== 建卡片 + 播放 ===== */
+const grid = document.getElementById('grid');
+const dots = n => '●'.repeat(n) + '○'.repeat(5 - n);
+const runs = DEMOS.map(d => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `<div class="stage"><span class="tag">${d.id}</span><canvas></canvas><div class="scrollbar"><i></i></div></div>
+    <div class="txt"><h2>${d.id}. ${d.name}<small>${d.en}</small></h2><p>${d.desc}</p>
+    <div class="meter"><span>流暢 <b>${dots(d.flow)}</b></span><span>大膽 <b>${dots(d.bold)}</b></span></div></div>`;
+  grid.appendChild(card);
+  const stage = card.querySelector('.stage'), cv = card.querySelector('canvas'), thumb = card.querySelector('.scrollbar i');
+  const run = { d, cv, ctx: cv.getContext('2d'), thumb, st: {}, m: null, s: 0, ps: 0, p: 0, mouseY: null };
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    run.m = { x: e.clientX - r.left, y: e.clientY - r.top };
+    run.mouseY = (e.clientY - r.top) / r.height;
+  });
+  stage.addEventListener('pointerleave', () => { run.m = null; run.mouseY = null; });
+  return run;
+});
+
+function size() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  for (const r of runs) {
+    const b = r.cv.getBoundingClientRect();
+    r.w = b.width; r.h = b.height;
+    r.cv.width = b.width * dpr; r.cv.height = b.height * dpr;
+    r.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+}
+addEventListener('resize', size); size();
+
+let last = performance.now();
+const T0 = +(new URLSearchParams(location.search).get('t') || 0);  // 測試用：?t=秒數 跳到某個時間點
+function frame(now) {
+  const t = now / 1000 + T0, dt = Math.min(0.05, (now - last) / 1000); last = now;
+  for (const r of runs) {
+    // 模擬捲動：一下快、一下停，像真人捲網頁；滑鼠在方塊上時改用滑鼠高度
+    let p;
+    if (r.mouseY != null) p = r.mouseY;
+    else { const ph = (t * 0.22 + runs.indexOf(r) * 0.13) % 1;
+           p = ph < 0.45 ? 0.5 - 0.5 * Math.cos(ph / 0.45 * Math.PI)
+             : ph < 0.6 ? 1 : ph < 0.95 ? 0.5 + 0.5 * Math.cos((ph - 0.6) / 0.35 * Math.PI) : 0; }
+    r.p += (p - r.p) * 0.12;                         // 和正式頁一樣有慣性
+    const s = r.p * 1400;
+    const v = (s - r.ps) / Math.max(dt, 0.001); r.ps = s;
+    r.thumb.style.top = (r.p * 78) + '%';
+    r.ctx.fillStyle = C.black; r.ctx.fillRect(0, 0, r.w, r.h);
+    r.d.draw(r.ctx, r.w, r.h, s, v, t, r.st, r.p, r.m);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

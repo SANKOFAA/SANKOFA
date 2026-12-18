@@ -24,10 +24,27 @@ const SUN = {
 const menu = document.getElementById('menu');
 const menuBtn = menu.querySelector('.menu-btn');
 const sunSvg = menu.querySelector('.menu-sun');
-const navLinks = [...menu.querySelectorAll('.menu-nav a')];
+const navLinks = [...menu.querySelectorAll('.menu-nav > a')];
 let closeTimer;
 
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// 有第三級選單的選項（例如 art）：data-sub 指向選單的 id
+const subMenus = navLinks
+  .filter((a) => a.dataset.sub)
+  .map((parent) => ({ parent, list: document.getElementById(parent.dataset.sub), timer: 0 }));
+
+function openSub(s) {
+  clearTimeout(s.timer);
+  subMenus.forEach((o) => o !== s && closeSub(o));
+  s.list.classList.add('is-open');
+  s.parent.setAttribute('aria-expanded', 'true');
+}
+function closeSub(s) {
+  clearTimeout(s.timer);
+  s.list.classList.remove('is-open');
+  s.parent.setAttribute('aria-expanded', 'false');
+}
 
 function buildSun() {
   const vw = window.innerWidth;
@@ -110,6 +127,16 @@ function buildSun() {
     link.style.left = Math.max(12, Math.min(x - w / 2, vw - 12 - w)) + 'px';
     link.style.top = y - h / 2 + 'px';
   });
+
+  // 第三級選單：右緣貼著父選項的左邊，第一項和父選項同高
+  subMenus.forEach(({ parent, list }) => {
+    const pl = parseFloat(parent.style.left);
+    const pt = parseFloat(parent.style.top);
+    list.style.right = Math.max(0, vw - pl) + 'px';
+    const listH = list.offsetHeight;
+    const top = Math.max(8, Math.min(pt - 6, vh - listH - 8));
+    list.style.top = top + 'px';
+  });
 }
 
 function openMenu() {
@@ -121,6 +148,7 @@ function openMenu() {
 
 function closeMenu() {
   clearTimeout(closeTimer);
+  subMenus.forEach(closeSub);
   menu.classList.remove('is-open');
   menuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -140,12 +168,44 @@ if (canHover) {
 menuBtn.addEventListener('click', () => {
   menu.classList.contains('is-open') ? closeMenu() : openMenu();
 });
-navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+navLinks.forEach((link) => link.addEventListener('click', (e) => {
+  // 觸控裝置：第一次點有第三級選單的選項時先展開，再點一次才前往
+  const s = subMenus.find((o) => o.parent === link);
+  if (s && !canHover && !s.list.classList.contains('is-open')) {
+    e.preventDefault();
+    openSub(s);
+    return;
+  }
+  closeMenu();
+}));
+
+subMenus.forEach((s) => {
+  const leave = () => { s.timer = setTimeout(() => closeSub(s), 220); };
+  if (canHover) {
+    [s.parent, s.list].forEach((el) => {
+      el.addEventListener('mouseenter', () => menu.classList.contains('is-open') && openSub(s));
+      el.addEventListener('mouseleave', leave);
+    });
+  }
+  // 鍵盤：Tab 到 art 或選單裡的項目時展開，離開後收起
+  [s.parent, s.list].forEach((el) => {
+    el.addEventListener('focusin', () => openSub(s));
+    el.addEventListener('focusout', (e) => {
+      if (!s.parent.contains(e.relatedTarget) && !s.list.contains(e.relatedTarget)) leave();
+    });
+  });
+  s.list.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  // 其他主選項被指到時，收起第三級選單
+  navLinks.forEach((other) => {
+    if (other !== s.parent) other.addEventListener('mouseenter', () => closeSub(s));
+  });
+});
 
 // 觸控裝置：點選單以外的地方收起
 document.addEventListener('click', (e) => {
   if (menu.classList.contains('is-open') && !menuBtn.contains(e.target) &&
-      !navLinks.some((a) => a.contains(e.target)) && !sunSvg.contains(e.target)) {
+      !navLinks.some((a) => a.contains(e.target)) && !sunSvg.contains(e.target) &&
+      !subMenus.some((s) => s.list.contains(e.target))) {
     closeMenu();
   }
 });

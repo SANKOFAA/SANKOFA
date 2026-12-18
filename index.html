@@ -6,10 +6,16 @@
   <title>SANKOFA</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="index-page">
 
-  <!-- 動態背景：小球由 js/background.js 生成 -->
-  <div id="ball-bg" aria-hidden="true"></div>
+  <!-- 動態背景：三色球，由 js/background.js 畫在 canvas 上；球溶解掉的地方是透明的，露出後面的畫 -->
+  <div id="ball-bg" aria-hidden="true">
+    <!-- about 標題後面的畫：球溶解時從縫隙裡露出來（js/background.js 控制） -->
+    <div class="intro-art">
+      <img src="images/about/intro-art.jpg" srcset="images/about/intro-art-small.jpg 1120w, images/about/intro-art.jpg 2240w" sizes="100vw" alt="" decoding="async">
+    </div>
+    <canvas></canvas>
+  </div>
 
   <!-- Logo：位置和大小由 js/logo.js 依捲動控制 -->
   <h1 class="site-logo">
@@ -29,26 +35,92 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-nav">
       <span data-cut-font="white">menu</span>
     </button>
-    <!-- 四個子選單：改這裡的文字和連結即可 -->
+    <!-- 四個子選單：改這裡的文字和連結即可（art 另有第三級選單，見下方 menu-sub） -->
     <nav class="menu-nav" id="menu-nav" aria-label="メニュー">
       <a href="#about"><span data-cut-font="red">about</span></a>
-      <a href="#art"><span data-cut-font="red">art</span></a>
+      <a href="art.html" data-sub="menu-sub-art" aria-controls="menu-sub-art" aria-expanded="false"><span data-cut-font="red">art</span></a>
       <a href="#fashion"><span data-cut-font="red">fashion</span></a>
       <a href="#music"><span data-cut-font="red">music</span></a>
+      <!-- art 的第三級選單：滑鼠移到 art 上（觸控裝置：點一下 art）從左側展開，章節名用彩色立體字型，連到 art 頁的各章 -->
+      <ul class="menu-sub" id="menu-sub-art" aria-label="art chapters">
+        <li><a href="art.html#art-01" style="--j:0"><span class="menu-sub-no">01</span><span class="menu-sub-name">origins</span></a></li>
+        <li><a href="art.html#art-02" style="--j:1"><span class="menu-sub-no">02</span><span class="menu-sub-name">sculpture</span></a></li>
+        <li><a href="art.html#art-03" style="--j:2"><span class="menu-sub-no">03</span><span class="menu-sub-name">paris</span></a></li>
+        <li><a href="art.html#art-04" style="--j:3"><span class="menu-sub-no">04</span><span class="menu-sub-name">america</span></a></li>
+        <li><a href="art.html#art-05" style="--j:4"><span class="menu-sub-no">05</span><span class="menu-sub-name">germany</span></a></li>
+        <li><a href="art.html#art-06" style="--j:5"><span class="menu-sub-no">06</span><span class="menu-sub-name">mature</span></a></li>
+        <li><a href="art.html#art-07" style="--j:6"><span class="menu-sub-no">07</span><span class="menu-sub-name">harlem</span></a></li>
+        <li><a href="art.html#art-08" style="--j:7"><span class="menu-sub-no">08</span><span class="menu-sub-name">legacy</span></a></li>
+      </ul>
     </nav>
   </div>
 
-  <!-- 頁面內容（目前只是為了能捲動測試，之後替換） -->
+  <!-- 頁面內容 -->
   <main class="content" id="top">
-    <section class="test-section"></section>
-    <section class="test-section"></section>
-    <section class="test-section"></section>
-    <section class="test-section"></section>
+
+    <!-- 開場動畫：這一段很高，畫面黏住不動，捲動只用來播放背景動畫（往下滑 → 溶解）。
+         高度在 style.css 的 .intro 調整：越高動畫越慢 -->
+    <section class="intro">
+      <!-- 選單的 #about 連到這裡：動畫剛好播完、about 標題出現的位置 -->
+      <span class="intro-anchor" id="about"></span>
+      <div class="intro-stage">
+        <!-- about 標題：球溶解完後淡入（js/background.js 控制）；標題和小標用彩色立體字型 -->
+        <div class="about-head">
+          <h2 class="about-title">about</h2>
+          <p class="about-lede">Go back and fetch it</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- about 內文：以下文字是暫放的，換成正式內容即可 -->
+    <section class="about" aria-label="about">
+      <!-- about 背景：兩張畫跟著捲動出現（js/about.js）。圓形裡是畫作，右側是去背的人物 -->
+      <div class="about-bg" aria-hidden="true">
+        <div class="about-bg-stage">
+          <div class="about-painting"><img src="images/about/painting.jpg" alt="" loading="lazy" decoding="async"></div>
+          <picture class="about-figure">
+            <source srcset="images/about/figure.webp" type="image/webp">
+            <img src="images/about/figure.png" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <!-- 人物「溶解浮現」用的 SVG 濾鏡：顆粒雜訊 → 門檻 → 當作遮罩（門檻由 js/about.js 調整） -->
+      <svg class="about-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="about-dissolve" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="noise"/>
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="noiseAlpha"/>
+          <feComponentTransfer in="noiseAlpha" result="mask">
+            <feFuncA id="about-dissolve-a" type="linear" slope="14" intercept="-12"/>
+          </feComponentTransfer>
+          <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+        </filter>
+      </svg>
+      <div class="about-meaning">
+        <div class="about-word" aria-hidden="true">
+          <span><b>san</b>return</span>
+          <span><b>ko</b>go</span>
+          <span><b>fa</b>fetch</span>
+        </div>
+        <!-- 以下 about 內文：詞源介紹 + 和本媒體的關係。媒體介紹的部分請依實際情況修改 -->
+        <div class="about-text">
+          <h3 class="about-sub">the word</h3>
+          <p><strong>Sankofa</strong> comes from the Twi language of the Akan people of Ghana. It is built from three parts — <em>san</em>, to return; <em>ko</em>, to go; <em>fa</em>, to fetch — and is usually translated as “go back and get it.”</p>
+          <p>It is the short form of an Akan proverb: <em>“Se wo were fi na wosankofa a yenkyi”</em> — it is not wrong to go back for that which you have forgotten.</p>
+          <p>As one of the Adinkra symbols printed on Akan cloth, Sankofa is drawn as a bird that walks forward while turning its head back to pick up an egg from its back: the past carried into the future. A second form, shaped like a heart, carries the same meaning.</p>
+
+          <h3 class="about-sub">our media</h3>
+          <p>SANKOFA takes its name from that gesture. We look back at African art, fashion and music — the masks, cloths, patterns and rhythms — and follow how they travelled into the culture we live in now.</p>
+          <p>The art section traces how African sculpture reshaped modern painting, from the studios of Paris to the Harlem Renaissance. Fashion and music follow the same thread: what was made, where it went, and who is picking it up today.</p>
+          <p>Going back is not nostalgia. It is how we understand what comes next.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="js/cutfont.js"></script>
   <script src="js/background.js"></script>
   <script src="js/logo.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
